@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Alumnos - Arturo</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); width: 350px; }
+        h2 { text-align: center; color: #333; margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Registro Alumnos</h2>
+    <form id="alumnoForm">
+        <input type="text" id="nombre" placeholder="Nombre completo" required>
+        <!-- Aquí cambiamos el placeholder y el id a 'registro' -->
+        <input type="text" id="registro" placeholder="Registro" required>
+        <input type="number" id="semestre" placeholder="Semestre" required>
+        <button type="submit">Guardar Alumno</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('alumnoForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // Cambiamos la recolección de datos para que tome 'registro'
+        const data = {
+            nombre: document.getElementById('nombre').value,
+            registro: document.getElementById('registro').value,
+            semestre: document.getElementById('semestre').value
+        };
+
+        const response = await fetch('http://localhost:3000/api/alumnos', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+        alert(result.mensaje || result.error);
+    });
+</script>
+
+</body>
+</html>
